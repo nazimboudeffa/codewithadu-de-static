@@ -162,29 +162,40 @@
     <!-- Contact / Footer Section -->
     <section class="flex flex-col items-center justify-center min-h-screen py-12 sm:py-16 bg-gradient-to-br from-green-50 via-teal-50 to-emerald-50 relative overflow-hidden">
       <div class="relative z-10 text-center mb-8 sm:mb-12 px-4">
-        <p class="text-gray-800 text-xl sm:text-2xl md:text-3xl font-semibold mb-4 sm:mb-6">
-          <span class="border-b-2 border-gray-800/50" data-i18n="footer.keepInTouch">KEEP IN TOUCH</span>
-        </p>
-        <div class="flex flex-wrap justify-center items-center gap-4 mb-4">
-          <a href="https://fr.tipeee.com/nazimboudeffa" target="_blank" rel="noopener noreferrer" aria-label="Tipeee" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
-            <img src="tip.png" alt="Tipeee" width="56" height="56" class="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-110" />
-          </a>
-          <a href="https://substack.com/@nazimboudeffa" aria-label="Substack" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
-            <img src="substack-logo.png" alt="Substack" width="56" height="56" class="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-110" />
-          </a>
-          <a href="https://github.com/nazimboudeffa" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="h-14 w-14 text-gray-900 transition-transform duration-300 group-hover:scale-110">
-              <path d="M12 .297a12 12 0 0 0-3.793 23.387c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.085 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.303-5.467-1.334-5.467-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.535-1.523.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 0 1 6.012 0c2.292-1.552 3.298-1.23 3.298-1.23.653 1.653.242 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.625-5.479 5.921.43.372.823 1.102.823 2.222v3.294c0 .319.216.694.825.576A12.003 12.003 0 0 0 12 .297Z" />
-            </svg>
-          </a>
-          <a href="https://nazimboudeffa.gumroad.com/" target="_blank" rel="noopener noreferrer" aria-label="Gumroad" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
-            <img src="gumroad.webp" alt="Gumroad" width="56" height="56" class="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-110" />
-          </a>
+        <div class="flex flex-col items-center gap-8 mb-4">
+          <div class="flex flex-col items-center">
+            <p class="text-gray-800 text-xl sm:text-2xl font-semibold mb-4">
+              <span class="border-b-2 border-gray-800/50" data-i18n="footer.keepInTouch">KEEP IN TOUCH</span>
+            </p>
+            <a href="https://fr.tipeee.com/nazimboudeffa" target="_blank" rel="noopener noreferrer" aria-label="Tipeee" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
+              <img src="tip.png" alt="Tipeee" width="56" height="56" class="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-110" />
+            </a>
+          </div>
+          <div class="flex flex-col items-center">
+            <p class="text-gray-800 text-xl sm:text-2xl font-semibold mb-4">
+              <span class="border-b-2 border-gray-800/50" data-i18n="footer.writing">WRITING</span>
+            </p>
+            <div class="flex flex-wrap justify-center items-center gap-4">
+              <a href="https://substack.com/@nazimboudeffa" target="_blank" rel="noopener noreferrer" aria-label="Substack" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
+                <img src="substack-logo.png" alt="Substack" width="56" height="56" class="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-110" />
+              </a>
+              <a href="https://medium.com/@nazimboudeffa" target="_blank" rel="noopener noreferrer" aria-label="Medium" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="h-14 w-14 text-gray-900 transition-transform duration-300 group-hover:scale-110">
+                  <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12ZM20.96 12c0 3.54-.55 6.42-1.23 6.42-.68 0-1.23-2.88-1.23-6.42s.55-6.42 1.23-6.42c.68 0 1.23 2.88 1.23 6.42ZM24 12c0 3.17-.25 5.74-.56 5.74-.31 0-.56-2.57-.56-5.74s.25-5.74.56-5.74c.31 0 .56 2.57.56 5.74Z" />
+                </svg>
+              </a>
+              <a href="https://nazimboudeffa.gumroad.com/" target="_blank" rel="noopener noreferrer" aria-label="Gumroad" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
+                <img src="gumroad.webp" alt="Gumroad" width="56" height="56" class="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-110" />
+              </a>
+            </div>
+          </div>
         </div>
         <p class="text-gray-700 text-sm sm:text-base md:text-lg mt-4 sm:mt-6 mx-auto max-w-2xl leading-relaxed" data-i18n="footer.note">Even if it is serious, all this work is in progress for the passion and to improve my web development skills.</p>
       </div>
+    </section>
 
-      <!-- YouTube Video Embed -->
+    <!-- YouTube Video Section -->
+    <section class="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-50 via-green-50 to-teal-50 py-12 sm:py-16">
       <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
         <div class="relative w-full rounded-lg sm:rounded-2xl overflow-hidden shadow-2xl ring-2 sm:ring-4 ring-green-200/50 hover:ring-green-300 transition-all duration-300 transform sm:hover:scale-105">
           <div class="relative w-full pb-[56.25%] bg-black/20">
@@ -300,7 +311,7 @@
             "All sections use responsive Tailwind utilities and I test across common breakpoints."
           ]
         },
-        footer: { keepInTouch: "KEEP IN TOUCH", note: "Even if it is serious, all this work is in progress for the passion and to improve my web development skills.", experimentsEyebrow: "A little more curiosity", experimentsTitle: "Explore more experimentations", experimentsNote: "Small projects, new ideas, and things made just for the joy of building." }
+        footer: { keepInTouch: "KEEP IN TOUCH", coding: "CODING", writing: "WRITING", note: "Even if it is serious, all this work is in progress for the passion and to improve my web development skills.", experimentsEyebrow: "A little more curiosity", experimentsTitle: "Explore more experimentations", experimentsNote: "Small projects, new ideas, and things made just for the joy of building." }
       },
       fr: {
         hero: { title: "Vous voulez un site web cool ?", cta: "PRENDRE RENDEZ-VOUS" },
@@ -339,7 +350,7 @@
             "Chaque section utilise Tailwind responsive et je teste plusieurs tailles d'\u00e9cran."
           ]
         },
-        footer: { keepInTouch: "RESTONS EN CONTACT", note: "M\u00eame si c'est s\u00e9rieux, tout ce travail est en cours pour la passion et pour am\u00e9liorer mes comp\u00e9tences en d\u00e9veloppement web.", experimentsEyebrow: "Un peu plus de curiosité", experimentsTitle: "Explorez d'autres expérimentations", experimentsNote: "De petits projets, de nouvelles idées et des créations faites pour le plaisir de construire." }
+        footer: { keepInTouch: "RESTONS EN CONTACT", coding: "CODAGE", writing: "\u00c9CRITURE", note: "M\u00eame si c'est s\u00e9rieux, tout ce travail est en cours pour la passion et pour am\u00e9liorer mes comp\u00e9tences en d\u00e9veloppement web.", experimentsEyebrow: "Un peu plus de curiosité", experimentsTitle: "Explorez d'autres expérimentations", experimentsNote: "De petits projets, de nouvelles idées et des créations faites pour le plaisir de construire." }
       }
     };
 
