@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code with a Dude</title>
+  <meta name="description" content="Take your app easy">
+  <link rel="icon" href="../src/app/favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade-in { animation: fade-in 1s ease-out; }
+  </style>
+</head>
+<body class="text-gray-900 bg-gradient-to-b from-gray-100 to-white">
+
+  <!-- Language Selector -->
+  <div class="absolute top-4 right-4 z-50">
+    <button id="lang-btn" onclick="toggleLangMenu()" class="px-4 py-2 bg-purple-600 text-white border border-purple-400 rounded-lg shadow-sm hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-300 transition-colors flex items-center gap-2">
+      <span id="lang-label" class="text-sm font-medium">English</span>
+      <svg class="w-4 h-4 transition-transform" id="lang-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </button>
+    <div id="lang-menu" class="hidden absolute right-0 mt-2 w-40 bg-white border border-purple-300 rounded-lg shadow-lg overflow-hidden">
+      <button onclick="setLang('en')" class="w-full px-4 py-2 text-left text-sm hover:bg-purple-50 transition-colors bg-purple-100 text-purple-800 font-semibold" id="lang-en">English</button>
+      <button onclick="setLang('fr')" class="w-full px-4 py-2 text-left text-sm hover:bg-purple-50 transition-colors text-gray-800" id="lang-fr">Fran&ccedil;ais</button>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section class="relative flex flex-col items-center justify-center min-h-screen py-2 overflow-hidden">
+      <img src="hero.png" alt="hero" class="absolute inset-0 w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60"></div>
+      <div class="flex flex-col items-center justify-center absolute z-10 px-4 sm:px-6 text-center max-w-4xl w-full">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold mb-6 sm:mb-8 text-white drop-shadow-2xl leading-tight" data-i18n="hero.title">Tinker, learn, share</h2>
+        <a class="group relative px-8 sm:px-10 md:px-12 py-4 sm:py-5 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-base sm:text-lg font-bold rounded-full hover:from-green-600 hover:to-emerald-700 transition-all duration-300 shadow-2xl hover:shadow-green-500/50 hover:scale-110 transform w-full sm:w-auto max-w-xs sm:max-w-none" href="#soutien">
+          <span class="relative z-10" data-i18n="hero.cta">SUPPORT THE PROJECTS</span>
+          <div class="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+        </a>
+        <a class="group relative px-8 sm:px-10 md:px-12 py-4 sm:py-5 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-base sm:text-lg font-bold rounded-full hover:from-blue-600 hover:to-indigo-700 transition-all duration-300 shadow-2xl hover:shadow-blue-500/50 hover:scale-110 transform w-full sm:w-auto max-w-xs sm:max-w-none mt-4 sm:mt-6" href="https://chat.codewithadu.de" target="_blank" rel="noopener noreferrer">
+          <span class="relative z-10">Chattez avec mon RAG Facebook</span>
+          <div class="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="flex flex-col items-center justify-center min-h-screen py-12 sm:py-16 md:py-20 px-4 sm:px-6 bg-gradient-to-br from-lime-50 via-green-50 to-emerald-50 relative overflow-hidden">
+      <div class="w-full max-w-4xl space-y-4 sm:space-y-6 relative z-10">
+        <div class="mb-6 sm:mb-8">
+          <div class="w-16 sm:w-20 h-1 bg-gradient-to-r from-green-500 to-emerald-600 mb-4 sm:mb-6"></div>
+          <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-green-600 to-emerald-600 text-transparent bg-clip-text mb-4" data-i18n="intro.aboutTitle">About My Approach</h2>
+        </div>
+        <div class="space-y-4 sm:space-y-6 border-l-4 border-green-500 pl-4 sm:pl-6 md:pl-8 bg-white/60 backdrop-blur-sm p-4 sm:p-6 md:p-8 rounded-r-2xl shadow-xl">
+          <p class="text-lg sm:text-xl md:text-2xl leading-relaxed text-gray-700 font-light" data-i18n="intro.line1">These are personal projects, built to tinker, learn and share.</p>
+          <p class="text-lg sm:text-xl md:text-2xl leading-relaxed text-gray-700 font-light" data-i18n="intro.line2">I do not sell anything and I do not offer paid services.</p>
+          <p class="text-lg sm:text-xl md:text-2xl leading-relaxed text-gray-700 font-light" data-i18n="intro.line3">No price list, no quotes, no commercial activity.</p>
+          <p class="text-lg sm:text-xl md:text-2xl leading-relaxed text-gray-700 font-light" data-i18n="intro.line4">If my work helps you ...</p>
+          <p class="text-lg sm:text-xl md:text-2xl leading-relaxed text-gray-700 font-light" data-i18n="intro.line5">I only accept donations, as free support.</p>
+          <p class="text-lg sm:text-xl md:text-2xl leading-relaxed text-gray-700 font-light" data-i18n="intro.line6">Just take it easy mankind.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="flex flex-col items-center justify-center min-h-screen py-12 sm:py-16 px-4 sm:px-6 bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 relative overflow-hidden">
+      <div class="max-w-6xl w-full relative z-10">
+        <div class="text-center mb-10 sm:mb-12 md:mb-16">
+          <div class="inline-block mb-4 sm:mb-6">
+            <div class="w-16 sm:w-20 h-1 bg-gradient-to-r from-green-500 to-emerald-600 mx-auto mb-3 sm:mb-4"></div>
+          </div>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 sm:mb-6 text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600 px-4" data-i18n="pricing.title">How It Works</h2>
+          <p class="text-lg sm:text-xl md:text-2xl text-gray-700 px-4" data-i18n="pricing.subtitle">A simple process, you are totally free</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <!-- Learn Column -->
+          <div class="group bg-white rounded-2xl shadow-2xl p-6 sm:p-8 border-2 border-gray-100 hover:border-green-500 transition-all duration-500 transform hover:scale-105 hover:shadow-green-500/20 hover:shadow-2xl backdrop-blur-sm relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-green-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="text-center mb-6 sm:mb-8 relative z-10">
+              <div class="inline-block bg-gradient-to-br from-green-100 to-emerald-100 rounded-full p-4 sm:p-5 mb-3 sm:mb-4 text-3xl sm:text-4xl shadow-lg group-hover:scale-110 transition-transform duration-300">&#x1F331;</div>
+              <h3 class="text-gray-800 text-xl sm:text-2xl font-bold mb-2" data-i18n="pricing.learn.title">Learn and Code</h3>
+            </div>
+            <ul class="space-y-4 mb-8 relative z-10">
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.learn.step1">Discover JavaScript</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.learn.step2">Explore algorithms</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.learn.step3">Ask questions</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.learn.step4">Get guidance</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.learn.step5">Understand the process</span></li>
+              <li class="flex items-start relative z-10"><span class="text-green-500 mr-3 mt-1 flex-shrink-0">&#x1F449;</span><a href="https://learn.codewithadu.de" target="_blank" rel="noopener noreferrer" class="text-gray-700 underline hover:text-green-600 hover:no-underline transition-colors duration-200 cursor-pointer" data-i18n="pricing.learn.step6">learn.codewithadu.de</a></li>
+            </ul>
+          </div>
+
+          <!-- Build Column - Featured -->
+          <div class="group bg-gradient-to-br from-white to-green-50 rounded-2xl shadow-2xl p-6 sm:p-8 pt-10 sm:pt-12 border-2 border-green-500 transform md:scale-105 hover:scale-105 md:hover:scale-110 relative transition-all duration-500 hover:shadow-green-500/30 hover:shadow-3xl overflow-visible">
+            <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 via-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
+            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-8 py-2 rounded-full text-sm font-bold shadow-lg whitespace-nowrap" data-i18n="pricing.build.featured">Interesting</div>
+            <div class="text-center mb-6 sm:mb-8 relative z-10">
+              <div class="inline-block bg-gradient-to-br from-green-100 to-emerald-100 rounded-full p-4 sm:p-5 mb-3 sm:mb-4 text-3xl sm:text-4xl shadow-lg group-hover:scale-110 transition-transform duration-300">&#x1F680;</div>
+              <h3 class="text-gray-800 text-xl sm:text-2xl font-bold mb-2" data-i18n="pricing.build.title">Landing Pages</h3>
+            </div>
+            <ul class="space-y-4 mb-8 relative z-10">
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.build.step1">Choose your template</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.build.step2">Customize design</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.build.step3">Add your content</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.build.step4">Integrate features</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.build.step5">Be visible</span></li>
+              <li class="flex items-start relative z-10"><span class="text-green-500 mr-3 mt-1 flex-shrink-0">&#x1F449;</span><a href="https://ui.codewithadu.de" target="_blank" rel="noopener noreferrer" class="text-gray-700 underline hover:text-green-600 hover:no-underline transition-colors duration-200 cursor-pointer" data-i18n="pricing.build.step6">ui.codewithadu.de</a></li>
+            </ul>
+          </div>
+
+          <!-- Ship Column -->
+          <div class="group bg-white rounded-2xl shadow-2xl p-6 sm:p-8 border-2 border-gray-100 hover:border-green-500 transition-all duration-500 transform hover:scale-105 hover:shadow-green-500/20 hover:shadow-2xl backdrop-blur-sm relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-green-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+            <div class="text-center mb-6 sm:mb-8 relative z-10">
+              <div class="inline-block bg-gradient-to-br from-green-100 to-emerald-100 rounded-full p-4 sm:p-5 mb-3 sm:mb-4 text-3xl sm:text-4xl shadow-lg group-hover:scale-110 transition-transform duration-300">&#x1F3C6;</div>
+              <h3 class="text-gray-800 text-xl sm:text-2xl font-bold mb-2" data-i18n="pricing.ship.title">SaaS</h3>
+            </div>
+            <ul class="space-y-4 mb-8 relative z-10">
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.ship.step1">Deploy your SaaS</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.ship.step2">Launch online</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.ship.step3">Share with world</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.ship.step4">Get feedback</span></li>
+              <li class="flex items-start"><span class="flex-shrink-0 w-6 h-6 rounded-full bg-green-500 flex items-center justify-center mr-3 mt-0.5"><svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg></span><span class="text-gray-700" data-i18n="pricing.ship.step5">Iterate &amp; improve</span></li>
+              <li class="flex items-start relative z-10"><span class="text-green-500 mr-3 mt-1 flex-shrink-0">&#x1F449;</span><a href="https://saas.codewithadu.de" target="_blank" rel="noopener noreferrer" class="text-gray-700 underline hover:text-green-600 hover:no-underline transition-colors duration-200 cursor-pointer" data-i18n="pricing.ship.step6">saas.codewithadu.de</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Pricing Bottom -->
+        <div class="mt-10 sm:mt-12 md:mt-16 text-center bg-gradient-to-br from-white to-green-50 rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 max-w-2xl mx-auto border-2 border-green-500 hover:shadow-green-500/30 transition-all duration-500 relative overflow-hidden group">
+          <div class="absolute inset-0 bg-gradient-to-br from-green-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="mb-6 sm:mb-8 relative z-10">
+            <div class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-600 mb-2 sm:mb-3" data-i18n="pricing.price">Donations Only</div>
+            <p class="text-gray-700 text-lg sm:text-xl font-medium" data-i18n="pricing.priceSubtitle">No sale, no paid service — free support, with no commercial consideration</p>
+          </div>
+          <a href="#soutien" class="inline-block px-8 sm:px-10 md:px-12 py-4 sm:py-5 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-lg sm:text-xl font-bold rounded-full hover:from-green-600 hover:to-emerald-700 transition-all duration-300 shadow-2xl hover:shadow-green-500/50 transform hover:scale-110 relative group w-full sm:w-auto">
+            <span class="relative z-10" data-i18n="pricing.cta">How It Works</span>
+            <div class="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soutien / Support Section : reference centrale pour tous les projets -->
+    <section id="soutien" class="relative w-full scroll-mt-8 bg-gradient-to-br from-emerald-50 via-green-50 to-teal-50 px-6 py-24">
+      <div class="mx-auto max-w-3xl">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-emerald-700">Code with a Dude</p>
+        <h2 class="text-4xl font-extrabold tracking-tight sm:text-5xl">Soutenir mes projets</h2>
+        <div class="mt-10 space-y-5 text-lg leading-relaxed text-gray-700">
+          <p>Je suis tomb&eacute; sur un article sur la m&eacute;diation de la consommation, cette obligation pour les professionnels qui vendent &agrave; des particuliers d'indiquer un m&eacute;diateur en cas de litige.</p>
+          <p>&Ccedil;a m'a fait r&eacute;fl&eacute;chir &agrave; mes propres projets :
+            <a class="font-medium text-emerald-700 underline" href="https://neofreelance.com">neoFreelance</a>,
+            <a class="font-medium text-emerald-700 underline" href="https://roll6.net">Roll6</a>,
+            <a class="font-medium text-emerald-700 underline" href="https://cabasbusiness.com">CabasBusiness</a>,
+            <a class="font-medium text-emerald-700 underline" href="https://bledmusic.com">Bled Music</a>,
+            <a class="font-medium text-emerald-700 underline" href="https://roanne.info">Roanne.info</a>
+            et tous les autres.</p>
+          <p>Je pr&eacute;f&egrave;re donc pr&eacute;ciser les choses clairement : ce sont des projets personnels, que je d&eacute;veloppe pour bricoler, apprendre et partager. Je ne vends rien et je ne propose pas de prestations payantes.</p>
+          <p>Si vous voulez soutenir ce travail, <strong class="text-gray-900">je n'accepte que les dons</strong>, en soutien libre, sans contrepartie commerciale.</p>
+          <p>Et si un jour l'un de ces projets devient une vraie activit&eacute; commerciale, je ferai les d&eacute;marches n&eacute;cessaires, avec les mentions l&eacute;gales et le m&eacute;diateur de la consommation qui vont avec.</p>
+          <p>En attendant, on continue simplement, en toute transparence.</p>
+        </div>
+        <div class="mt-10">
+          <a href="https://fr.tipeee.com/nazimboudeffa" target="_blank" rel="noopener noreferrer" class="inline-block rounded-full bg-gradient-to-r from-green-500 to-emerald-600 px-8 py-4 text-lg font-bold text-white shadow-xl transition hover:scale-105">Faire un don sur Tipeee</a>
+        </div>
+        <div lang="en" class="mt-16 border-t border-emerald-900/10 pt-10">
+          <h3 class="text-2xl font-extrabold tracking-tight">In English</h3>
+          <div class="mt-5 space-y-5 text-base leading-relaxed text-gray-700">
+            <p>These are personal projects that I build to tinker, learn and share. I do not sell anything and I do not offer paid services.</p>
+            <p>If you would like to support this work, I only accept donations, as free support, with no commercial consideration in return.</p>
+            <p>If one of these projects ever becomes a real commercial activity, I will take the necessary steps, including the legal notices and consumer mediation where required.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="relative w-full py-24 px-6 bg-gradient-to-br from-teal-50 via-cyan-50 to-sky-50">
+      <div class="max-w-5xl mx-auto">
+        <h2 class="text-center text-4xl md:text-5xl font-extrabold tracking-tight mb-12 bg-gradient-to-r from-teal-600 to-cyan-600 text-transparent bg-clip-text">FAQ</h2>
+        <div class="space-y-4" id="faq-container">
+          <!-- FAQ items are rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Footer Section -->
+    <section class="flex flex-col items-center justify-center min-h-screen py-12 sm:py-16 bg-gradient-to-br from-green-50 via-teal-50 to-emerald-50 relative overflow-hidden">
+      <div class="relative z-10 text-center mb-8 sm:mb-12 px-4">
+        <div class="flex flex-col items-center gap-8 mb-4">
+          <div class="flex flex-col items-center">
+            <p class="text-gray-800 text-xl sm:text-2xl font-semibold mb-4">
+              <span class="border-b-2 border-gray-800/50" data-i18n="footer.keepInTouch">KEEP IN TOUCH</span>
+            </p>
+            <a href="https://fr.tipeee.com/nazimboudeffa" target="_blank" rel="noopener noreferrer" aria-label="Tipeee" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
+              <img src="tip.png" alt="Tipeee" width="56" height="56" class="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-110" />
+            </a>
+          </div>
+          <div class="flex flex-col items-center">
+            <p class="text-gray-800 text-xl sm:text-2xl font-semibold mb-4">
+              <span class="border-b-2 border-gray-800/50" data-i18n="footer.writing">WRITING</span>
+            </p>
+            <div class="flex flex-wrap justify-center items-center gap-4">
+              <a href="https://substack.com/@nazimboudeffa" target="_blank" rel="noopener noreferrer" aria-label="Substack" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
+                <img src="substack-logo.png" alt="Substack" width="56" height="56" class="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-110" />
+              </a>
+              <a href="https://medium.com/@nazimboudeffa" target="_blank" rel="noopener noreferrer" aria-label="Medium" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="h-14 w-14 text-gray-900 transition-transform duration-300 group-hover:scale-110">
+                  <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12ZM20.96 12c0 3.54-.55 6.42-1.23 6.42-.68 0-1.23-2.88-1.23-6.42s.55-6.42 1.23-6.42c.68 0 1.23 2.88 1.23 6.42ZM24 12c0 3.17-.25 5.74-.56 5.74-.31 0-.56-2.57-.56-5.74s.25-5.74.56-5.74c.31 0 .56 2.57.56 5.74Z" />
+                </svg>
+              </a>
+              <a href="https://nazimboudeffa.gumroad.com/" target="_blank" rel="noopener noreferrer" aria-label="Gumroad" class="group flex h-20 w-20 items-center justify-center rounded-2xl bg-white/80 p-3 shadow-lg ring-1 ring-emerald-900/10 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl hover:ring-emerald-500/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600">
+                <img src="gumroad.webp" alt="Gumroad" width="56" height="56" class="h-14 w-14 object-contain transition-transform duration-300 group-hover:scale-110" />
+              </a>
+            </div>
+          </div>
+        </div>
+        <p class="text-gray-700 text-sm sm:text-base md:text-lg mt-4 sm:mt-6 mx-auto max-w-2xl leading-relaxed" data-i18n="footer.note">Even if it is serious, all this work is in progress for the passion and to improve my web development skills.</p>
+      </div>
+    </section>
+
+    <!-- YouTube Video Section -->
+    <section class="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-50 via-green-50 to-teal-50 py-12 sm:py-16">
+      <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="relative w-full rounded-lg sm:rounded-2xl overflow-hidden shadow-2xl ring-2 sm:ring-4 ring-green-200/50 hover:ring-green-300 transition-all duration-300 transform sm:hover:scale-105">
+          <div class="relative w-full pb-[56.25%] bg-black/20">
+            <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube-nocookie.com/embed/_ZKNoGa9eOI?rel=0" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrer-policy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative w-full overflow-hidden border-t border-emerald-900/10 bg-gradient-to-br from-slate-950 via-emerald-950 to-teal-950 py-16 sm:py-20 text-white">
+      <div class="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-emerald-400/10 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-40 left-1/4 h-80 w-80 rounded-full bg-teal-400/10 blur-3xl" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-6xl px-5 sm:px-8">
+        <section class="mb-8 sm:mb-10" aria-labelledby="saas-title">
+          <h2 id="saas-title" class="mb-4 text-xl font-bold tracking-tight text-slate-100">SaaS</h2>
+          <nav aria-label="SaaS" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="https://neofreelance.com" class="group flex min-h-16 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/50 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300" target="_blank" rel="noopener noreferrer">
+              <span class="font-medium text-slate-100 transition-colors group-hover:text-emerald-200">neofreelance.com</span>
+              <span class="text-emerald-300 transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="https://roll6.net" class="group flex min-h-16 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/50 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300" target="_blank" rel="noopener noreferrer">
+              <span class="font-medium text-slate-100 transition-colors group-hover:text-emerald-200">roll6.net</span>
+              <span class="text-emerald-300 transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="https://cabasbusiness.com" class="group flex min-h-16 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/50 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300" target="_blank" rel="noopener noreferrer">
+              <span class="font-medium text-slate-100 transition-colors group-hover:text-emerald-200">CabasBusiness.com</span>
+              <span class="text-emerald-300 transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+            </a>
+          </nav>
+        </section>
+        <div class="mb-8 sm:mb-10">
+          <p class="mb-3 text-xs font-bold uppercase tracking-[0.24em] text-emerald-300" data-i18n="footer.experimentsEyebrow">A little more curiosity</p>
+          <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl" data-i18n="footer.experimentsTitle">Explore more experimentations</h2>
+          <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base" data-i18n="footer.experimentsNote">Small projects, new ideas, and things made just for the joy of building.</p>
+        </div>
+        <nav aria-label="More projects" class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a href="https://learn-gamedev-next16.vercel.app" class="group flex min-h-16 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/50 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300" target="_blank" rel="noopener noreferrer">
+            <span class="font-medium text-slate-100 transition-colors group-hover:text-emerald-200">Learn GameDev</span>
+            <span class="text-emerald-300 transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://learn-trading-next16.vercel.app" class="group flex min-h-16 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/50 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300" target="_blank" rel="noopener noreferrer">
+            <span class="font-medium text-slate-100 transition-colors group-hover:text-emerald-200">Learn Trading</span>
+            <span class="text-emerald-300 transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://learn-guitare-next16-phaser3.vercel.app" class="group flex min-h-16 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/50 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300" target="_blank" rel="noopener noreferrer">
+            <span class="font-medium text-slate-100 transition-colors group-hover:text-emerald-200">Learn Guitare</span>
+            <span class="text-emerald-300 transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://philo-next16.vercel.app" class="group flex min-h-16 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/50 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300" target="_blank" rel="noopener noreferrer">
+            <span class="font-medium text-slate-100 transition-colors group-hover:text-emerald-200">Philosophy in French</span>
+            <span class="text-emerald-300 transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://malitterature.vercel.app" class="group flex min-h-16 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/50 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300" target="_blank" rel="noopener noreferrer">
+            <span class="font-medium text-slate-100 transition-colors group-hover:text-emerald-200">Littérature en français</span>
+            <span class="text-emerald-300 transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="https://senscritique.codewithadu.de" class="group flex min-h-16 items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/50 hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300" target="_blank" rel="noopener noreferrer">
+            <span class="font-medium text-slate-100 transition-colors group-hover:text-emerald-200">Noter un film</span>
+            <span class="text-emerald-300 transition-transform group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
+          </a>
+        </nav>
+        <section class="mt-8 border-t border-white/10 pt-5" aria-labelledby="matrix-suite-title">
+          <h3 id="matrix-suite-title" class="text-sm font-semibold tracking-wide text-slate-200">Libre Matrix Software Suite</h3>
+          <nav aria-label="Easy Matrix Softwares Suite" class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <a href="https://github.com/nazimboudeffa/gitmatrix" class="text-slate-300 transition-colors hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">GitMatrix</a>
+            <a href="https://github.com/nazimboudeffa/trading-matrix" class="text-slate-300 transition-colors hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">Trading Matrix</a>
+            <a href="https://github.com/nazimboudeffa/football-betting-matrix" class="text-slate-300 transition-colors hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">Football Betting Matrix</a>
+            <a href="https://github.com/nazimboudeffa/lotto-euromillions-matrix" class="text-slate-300 transition-colors hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300">Lotto Euromillions Matrix</a>
+          </nav>
+        </section>
+        <section class="mt-8 border-t border-white/10 pt-5">
+          <p class="max-w-2xl text-sm leading-6 text-slate-300" data-i18n="footer.supportNote">Personal projects, with no sale and no paid service. I only accept donations, as free support.</p>
+          <a href="#soutien" class="mt-2 inline-block text-sm font-medium text-emerald-300 underline transition-colors hover:text-emerald-200" data-i18n="footer.supportLink">How support works</a>
+        </section>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    const translations = {
+      en: {
+        hero: { title: "Tinker, learn, share", cta: "SUPPORT THE PROJECTS" },
+        intro: {
+          aboutTitle: "About My Approach",
+          line1: "These are personal projects, built to tinker, learn and share.",
+          line2: "I do not sell anything and I do not offer paid services.",
+          line3: "No price list, no quotes, no commercial activity.",
+          line4: "If my work helps you ...",
+          line5: "I only accept donations, as free support.",
+          line6: "Just take it easy mankind."
+        },
+        pricing: {
+          title: "How It Works",
+          subtitle: "A simple process, you are totally free",
+          learn: { title: "Learn and Code", featured: "", step1: "Discover JavaScript", step2: "Explore algorithms", step3: "Ask questions", step4: "Get guidance", step5: "Understand the process", step6: "learn.codewithadu.de" },
+          build: { title: "Landing Pages", featured: "Interesting", step1: "Choose your template", step2: "Customize design", step3: "Add your content", step4: "Integrate features", step5: "Be visible", step6: "ui.codewithadu.de" },
+          ship: { title: "SaaS", featured: "", step1: "Deploy your SaaS", step2: "Launch online", step3: "Share with world", step4: "Get feedback", step5: "Iterate & improve", step6: "saas.codewithadu.de" },
+          price: "Donations Only",
+          priceSubtitle: "No sale, no paid service — free support, with no commercial consideration",
+          cta: "How It Works"
+        },
+        faq: {
+          questions: [
+            "Are these projects for sale?",
+            "Can I hire you for a paid service?",
+            "How can I support the projects?",
+            "What does a donation give me in return?",
+            "Where can I see the code?"
+          ],
+          answers: [
+            "No. These are personal projects, built to tinker, learn and share.",
+            "No. I do not offer paid services.",
+            "You can make a free donation, for example on Tipeee. The support section on this page explains everything.",
+            "Nothing commercial. A donation is free support, with no consideration in return.",
+            "On my GitHub: github.com/nazimboudeffa."
+          ]
+        },
+        footer: { keepInTouch: "KEEP IN TOUCH", coding: "CODING", writing: "WRITING", note: "Even if it is serious, all this work is in progress for the passion and to improve my web development skills.", experimentsEyebrow: "A little more curiosity", experimentsTitle: "Explore more experimentations", experimentsNote: "Small projects, new ideas, and things made just for the joy of building.", supportNote: "Personal projects, with no sale and no paid service. I only accept donations, as free support.", supportLink: "How support works" }
+      },
+      fr: {
+        hero: { title: "Bricoler, apprendre, partager", cta: "SOUTENIR LES PROJETS" },
+        intro: {
+          aboutTitle: "\u00c0 Propos de Mon Approche",
+          line1: "Ce sont des projets personnels, pour bricoler, apprendre et partager.",
+          line2: "Je ne vends rien et je ne propose pas de prestations payantes.",
+          line3: "Pas de grille de prix, pas de devis, pas d'activit\u00e9 commerciale.",
+          line4: "Si mon travail vous aide ...",
+          line5: "Je n'accepte que les dons, en soutien libre.",
+          line6: "Prenez les choses avec philosophie."
+        },
+        pricing: {
+          title: "Comment \u00e7a marche",
+          subtitle: "Un processus simple, vous \u00eates totalement libres",
+          learn: { title: "Apprendre et coder", featured: "", step1: "D\u00e9couvrir JavaScript", step2: "Explorer les algorithmes", step3: "Poser des questions", step4: "Obtenir des conseils", step5: "Comprendre le processus", step6: "learn.codewithadu.de" },
+          build: { title: "Landing Pages", featured: "Int\u00e9ressant", step1: "Choisir votre template", step2: "Personnaliser le design", step3: "Ajouter votre contenu", step4: "Int\u00e9grer les fonctionnalit\u00e9s", step5: "\u00cAtre visible", step6: "ui.codewithadu.de" },
+          ship: { title: "SaaS", featured: "", step1: "D\u00e9ployer votre SaaS", step2: "Lancer en ligne", step3: "Partager au monde", step4: "Recevoir des retours", step5: "It\u00e9rer & am\u00e9liorer", step6: "saas.codewithadu.de" },
+          price: "Dons uniquement",
+          priceSubtitle: "Pas de vente, pas de prestation payante : un soutien libre, sans contrepartie commerciale",
+          cta: "Comment \u00e7a marche"
+        },
+        faq: {
+          questions: [
+            "Ces projets sont-ils \u00e0 vendre ?",
+            "Puis-je vous confier une prestation payante ?",
+            "Comment soutenir les projets ?",
+            "Qu'est-ce qu'un don me donne en retour ?",
+            "O\u00f9 voir le code ?"
+          ],
+          answers: [
+            "Non. Ce sont des projets personnels, pour bricoler, apprendre et partager.",
+            "Non. Je ne propose pas de prestations payantes.",
+            "Vous pouvez faire un don libre, par exemple sur Tipeee. La section soutien de cette page explique tout.",
+            "Rien de commercial. Un don est un soutien libre, sans contrepartie.",
+            "Sur mon GitHub : github.com/nazimboudeffa."
+                    ]
+        },
+        footer: { keepInTouch: "RESTONS EN CONTACT", coding: "CODAGE", writing: "\u00c9CRITURE", note: "M\u00eame si c'est s\u00e9rieux, tout ce travail est en cours pour la passion et pour am\u00e9liorer mes comp\u00e9tences en d\u00e9veloppement web.", experimentsEyebrow: "Un peu plus de curiosité", experimentsTitle: "Explorez d'autres expérimentations", experimentsNote: "De petits projets, de nouvelles idées et des créations faites pour le plaisir de construire.", supportNote: "Projets personnels, sans vente ni prestation payante. Je n'accepte que les dons, en soutien libre.", supportLink: "Comment fonctionne le soutien" }
+      }
+    };
+
+    const faqIcons = ['\u{1F4AC}', '\u{1F4A1}', '\u23F1\uFE0F', '\u{1F381}', '\u{1F33F}'];
+    const faqGradients = ['from-lime-400/25 to-green-700/25', 'from-cyan-400/20 to-blue-600/20', 'from-emerald-400/20 to-green-600/20', 'from-amber-400/25 to-orange-600/25', 'from-fuchsia-400/20 to-purple-600/20'];
+    let currentLang = 'en';
+    let openFaq = 0;
+
+    function toggleLangMenu() {
+      const menu = document.getElementById('lang-menu');
+      const arrow = document.getElementById('lang-arrow');
+      menu.classList.toggle('hidden');
+      arrow.classList.toggle('rotate-180');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.getElementById('lang-label').textContent = lang === 'en' ? 'English' : 'Fran\u00e7ais';
+      document.getElementById('lang-menu').classList.add('hidden');
+      document.getElementById('lang-arrow').classList.remove('rotate-180');
+      document.getElementById('lang-en').className = 'w-full px-4 py-2 text-left text-sm hover:bg-purple-50 transition-colors ' + (lang === 'en' ? 'bg-purple-100 text-purple-800 font-semibold' : 'text-gray-800');
+      document.getElementById('lang-fr').className = 'w-full px-4 py-2 text-left text-sm hover:bg-purple-50 transition-colors ' + (lang === 'fr' ? 'bg-purple-100 text-purple-800 font-semibold' : 'text-gray-800');
+      document.documentElement.lang = lang;
+      applyTranslations();
+      renderFaq();
+    }
+
+    function applyTranslations() {
+      const t = translations[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const keys = key.split('.');
+        let val = t;
+        for (const k of keys) { val = val[k]; }
+        if (val !== undefined) el.textContent = val;
+      });
+    }
+
+    function renderFaq() {
+      const t = translations[currentLang];
+      const container = document.getElementById('faq-container');
+      let html = '';
+      t.faq.questions.forEach((q, i) => {
+        const isOpen = openFaq === i;
+        const toggleLabel = isOpen ? (currentLang === 'fr' ? 'Fermer' : 'Close') : (currentLang === 'fr' ? 'Ouvrir' : 'Open');
+        html += `
+          <div class="rounded-2xl border border-gray-200 overflow-hidden shadow-sm transition ${isOpen ? 'shadow-lg ring-2 ring-green-500/40' : 'hover:shadow-md'}">
+            <button type="button" aria-expanded="${isOpen}" onclick="toggleFaq(${i})"
+              class="w-full text-left flex items-center gap-4 px-6 py-5 bg-gradient-to-r ${faqGradients[i]} backdrop-blur-sm transition hover:opacity-90">
+              <span class="text-2xl" aria-hidden="true">${faqIcons[i]}</span>
+              <span class="flex-1 font-semibold text-gray-800">${q}</span>
+              <span class="text-sm text-gray-700 font-medium select-none">${toggleLabel}</span>
+            </button>
+            <div class="px-6 pt-0 pb-6 text-sm text-gray-700 bg-white transition-all duration-300 ease-in-out ${isOpen ? 'max-h-56 opacity-100' : 'max-h-0 opacity-0'} overflow-hidden">
+              <div class="mt-4 leading-relaxed">
+                <p class="font-medium mb-2">${t.faq.answers[i]}</p>
+              </div>
+            </div>
+          </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function toggleFaq(i) {
+      openFaq = openFaq === i ? null : i;
+      renderFaq();
+    }
+
+    renderFaq();
+  </script>
+
+  <!-- Dude Support Lab : bouton flottant Messenger -->
+  <a href="https://m.me/dudesupportlab" target="_blank" rel="noopener noreferrer"
+     aria-label="Contacter Dude Support Lab sur Messenger"
+     title="Support — Dude Support Lab"
+     style="position:fixed;right:20px;bottom:20px;z-index:9999;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:9999px;background:linear-gradient(135deg,#0b1e3a,#0ea5b7);color:#fff;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(11,30,58,.35);">
+    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3C6.5 3 2 7.1 2 12.2c0 2.9 1.5 5.5 3.8 7.1V22l3-1.6c1 .3 2.1.4 3.2.4 5.5 0 10-4.1 10-9.2S17.5 3 12 3Z" fill="#fff"/><path d="m6.8 14.6 2.7-4.3 2.2 2.2 4-2.2-2.7 4.3-2.2-2.2-4 2.2Z" fill="#0b1e3a"/></svg>
+    <span>Dude Support Lab</span>
+  </a>  
+
+</body>
+</html>
